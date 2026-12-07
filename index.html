@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>WarUniverse — Compagnon</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#141c2d;--line:#263653;--cyan:#4de3ff;--muted:#a8b5ca;--green:#73f0a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b49 0,#090d18 58%);color:#f4f7ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+main{max-width:520px;margin:0 auto;padding:28px 0 34px}.tag{color:var(--cyan);font-size:12px;letter-spacing:2px;font-weight:800}.title{font-size:30px;font-weight:900;margin:8px 0 4px}.sub{color:var(--muted);font-size:14px}.panel{background:linear-gradient(145deg,#18243a,#101827);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px;box-shadow:0 12px 35px #0005}.label{font-size:12px;letter-spacing:1.5px;color:var(--muted);font-weight:800}.time{font-size:52px;font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:10px 0 18px}.btn{border:0;border-radius:13px;padding:15px 18px;font-size:15px;font-weight:900;cursor:pointer}.primary{background:var(--cyan);color:#06121c;width:100%}.secondary{background:#263653;color:#f4f7ff}.counter{display:flex;align-items:center;justify-content:space-between;margin-top:15px}.count{font-size:48px;font-weight:900;font-variant-numeric:tabular-nums}.controls{display:flex;gap:10px}.controls button{width:54px;height:50px;font-size:24px}.note{font-size:12px;line-height:1.5;color:var(--muted);margin:18px 4px}.status{color:var(--green);font-size:12px;font-weight:800;margin-top:10px}.footer{text-align:center;color:#71819b;font-size:11px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+ <div class="tag">OUTIL COMPAGNON</div>
+ <div class="title">WARUNIVERSE</div>
+ <div class="sub">Suivi simple de ta session de jeu</div>
+ <section class="panel">
+  <div class="label">DURÉE DE SESSION</div>
+  <div class="time" id="clock">00:00:00</div>
+  <button class="btn primary" id="toggle">DÉMARRER</button>
+  <div class="status" id="status">● SESSION À L’ARRÊT</div>
+ </section>
+ <section class="panel">
+  <div class="label">MONSTRES ÉLIMINÉS</div>
+  <div class="counter"><div class="count" id="count">0</div><div class="controls"><button class="btn secondary" id="minus" aria-label="Retirer un">−</button><button class="btn secondary" id="plus" aria-label="Ajouter un">+</button></div></div>
+  <button class="btn secondary" id="reset" style="width:100%;margin-top:16px">RÉINITIALISER LE COMPTEUR</button>
+ </section>
+ <p class="note">Cette page sert uniquement au suivi de ta session. Elle ne peut pas détecter les monstres ni appuyer à ta place dans WarUniverse. Le chronomètre fonctionne tant que cette page reste active.</p>
+ <div class="footer">COMPAGNON NON OFFICIEL • GRATUIT</div>
+</main>
+<script>
+let running=false, elapsed=0, startedAt=0, tick=null, count=0;
+const clock=document.getElementById('clock'), toggle=document.getElementById('toggle'), status=document.getElementById('status'), countEl=document.getElementById('count');
+function fmt(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return [h,m,sec].map(v=>String(v).padStart(2,'0')).join(':')}
+function refresh(){clock.textContent=fmt(elapsed+(running?Math.floor((Date.now()-startedAt)/1000):0))}
+toggle.onclick=()=>{if(!running){running=true;startedAt=Date.now();toggle.textContent='ARRÊTER';status.textContent='● SESSION EN COURS';tick=setInterval(refresh,500)}else{elapsed+=Math.floor((Date.now()-startedAt)/1000);running=false;clearInterval(tick);toggle.textContent='REPRENDRE';status.textContent='● SESSION EN PAUSE';refresh()}};
+document.getElementById('plus').onclick=()=>{count++;countEl.textContent=count};
+document.getElementById('minus').onclick=()=>{count=Math.max(0,count-1);countEl.textContent=count};
+document.getElementById('reset').onclick=()=>{count=0;countEl.textContent=count};
+</script>
+</body></html>
